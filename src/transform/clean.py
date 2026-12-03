@@ -43,6 +43,7 @@ def clean_data(path=raw_path):
     before_hash = compute_hash(path)
     df = pd.read_csv(path)
     df = rename_columns(df)
+    df["price"] = pd.to_numeric(df["price"], errors="coerce")
     log = []
 
     duplicate_rows = rules.rule_duplicate_rows(df)
