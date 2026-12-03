@@ -29,3 +29,9 @@ def test_merge_preserves_price_rows_and_adds_rainfall():
 
     assert len(merged) == 1
     assert merged.iloc[0]["rainfall_mm"] == 2.5
+
+
+def test_positive_price_rejects_missing_and_non_numeric_values():
+    frame = pd.DataFrame({"record_id": [1, 2, 3, 4], "price": ["10", None, "invalid", -1]})
+    failures = rule_positive_price(frame)
+    assert failures["record_id"].tolist() == [2, 3, 4]
