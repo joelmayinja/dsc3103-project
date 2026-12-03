@@ -1,3 +1,6 @@
+from pathlib import Path
+
+from src.common.config import SOURCE_A_RAW_PATH
 from src.common.logging_setup import get_logger
 from src.ingest.source_a import ingest_source_a
 from src.ingest.source_b import ingest_source_b
@@ -21,7 +24,7 @@ def run_pipe():
     logger.info("Source B ingested rows=%d", len(source_b))
 
     logger.info("Stage 3: cleaning data")
-    clean_prices, decisions = clean_data()
+    clean_prices, decisions = clean_data(SOURCE_A_RAW_PATH)
     logger.info(
         "Source A cleaned rows_in=%d rows_out=%d decisions=%d",
         len(source_a),
@@ -33,9 +36,10 @@ def run_pipe():
     merged = merge_data(clean_prices, source_b)
     logger.info("Merge complete rows=%d", len(merged))
 
-    logger.info("Stage 5:Saving the merged file")
-    merged.to_parquet(PATH,index=False)
-    logger.info(f"Stagge 55: Saving complete:saved{len(merged)}rows")
+    logger.info("Stage 5: saving the merged file")
+    Path(PATH).parent.mkdir(parents=True, exist_ok=True)
+    merged.to_parquet(PATH, index=False)
+    logger.info("Saved %d rows", len(merged))
     logger.info("=== Pipeline run completed===")
 
     return merged
