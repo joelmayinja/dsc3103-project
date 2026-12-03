@@ -25,7 +25,7 @@ From the repository root, create a virtual environment and install the packages 
 ```bash
 python -m venv .venv
 # Activate the environment for your operating system.
-python -m pip install pandas pyarrow requests duckdb pytest
+python -m pip install -r requirements.txt
 python -m pytest
 ```
 
