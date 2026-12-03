@@ -41,7 +41,7 @@ The runner writes `data/processed/merged_prices_with_rain.parquet`.
 
 ## Validation
 
-The [recorded validation report](docs/validation_report.md) documents non-positive prices, duplicate IDs, invalid dates and missing market values, alongside cleaning decisions. Tests cover price validation, negative rainfall and preservation of price rows during merging.
+The [recorded validation report](docs/validation_report.md) documents non-positive prices, duplicate IDs, invalid dates and missing market values, alongside cleaning decisions. Tests cover positive-price validation, missing and non-numeric prices, negative rainfall and preservation of price rows during merging.
 
 ## Status
 
