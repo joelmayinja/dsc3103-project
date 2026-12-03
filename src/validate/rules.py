@@ -29,8 +29,9 @@ def _canonicalize_columns(df):
 
 def rule_positive_price(df):
     df_clean = _canonicalize_columns(df)
-    invalid_rows = df_clean[df_clean["price"] <= 0].copy()
-    invalid_rows["Reason"] = "Negative or non-positive price"
+    prices = pd.to_numeric(df_clean["price"], errors="coerce")
+    invalid_rows = df_clean[prices.isna() | (prices <= 0)].copy()
+    invalid_rows["Reason"] = "Missing, invalid or non-positive price"
     return invalid_rows
 
 
